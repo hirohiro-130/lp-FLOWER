@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair Salon FLOWER | 渋谷のプライベートヘアサロン</title>
+  <meta name="description" content="渋谷の完全プライベートヘアサロンFLOWER。大人女性のための上質なヘアケアと髪質改善トリートメントを提供します。" />
+
+  <!-- OGP -->
+  <meta property="og:title" content="Hair Salon FLOWER | 渋谷のプライベートヘアサロン" />
+  <meta property="og:description" content="渋谷の完全プライベートヘアサロンFLOWER。大人女性のための上質なヘアケアと髪質改善トリートメントを提供します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/f5f0eb/8b7355?text=Hair+Salon+FLOWER" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bloom: {
+              beige: '#f5f0eb',
+              beigeLight: '#faf7f4',
+              brown: '#8b7355',
+              brownDark: '#6b5740',
+              text: '#3d2b1f',
+              textLight: '#6b5740',
+            }
+          },
+          fontFamily: {
+            ja: ['"Yu Gothic"', '"游ゴシック"', 'YuGothic', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --color-beige: #f5f0eb;
+      --color-beige-light: #faf7f4;
+      --color-brown: #8b7355;
+      --color-brown-dark: #6b5740;
+      --color-text: #3d2b1f;
+      --color-text-light: #6b5740;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Yu Gothic", "游ゴシック", YuGothic, "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: var(--color-beige-light);
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
+    /* Fade-in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* Nav */
+    nav {
+      background-color: rgba(250, 247, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(139, 115, 85, 0.15);
+    }
+
+    /* Section headings */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-brown);
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--color-brown);
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    #hero {
+      min-height: 100svh;
+      background-color: #F4E8C1;
+      position: relative;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(61,43,31,0.55) 0%, rgba(61,43,31,0.2) 100%);
+    }
+
+    /* Buttons */
+    .btn-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #dc2626;
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+      font-size: 0.95rem;
+      transition: background 0.25s ease, transform 0.2s ease, filter 0.25s ease;
+      text-decoration: none;
+    }
+    .btn-phone:hover {
+      background: #ef4444;
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #06C755;
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      transition: background 0.25s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-line:hover {
+      background: #05a847;
+      transform: translateY(-1px);
+    }
+
+    /* Concerns card */
+    .concern-card {
+      background: #fff;
+      border: 1px solid rgba(139, 115, 85, 0.12);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .concern-card:hover {
+      box-shadow: 0 8px 32px rgba(139, 115, 85, 0.12);
+      transform: translateY(-3px);
+    }
+
+    /* Menu table */
+    .menu-table { width: 100%; border-collapse: collapse; }
+    .menu-table th {
+      background: var(--color-brown);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+    .menu-table td {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid rgba(139, 115, 85, 0.12);
+      font-size: 0.95rem;
+      color: var(--color-text);
+    }
+    .menu-table tr:last-child td { border-bottom: none; }
+    .menu-table tr:nth-child(even) td { background: rgba(245, 240, 235, 0.5); }
+    .menu-table tr:hover td { background: rgba(139, 115, 85, 0.06); }
+
+    .badge-popular {
+      display: inline-block;
+      background: var(--color-brown);
+      color: #fff;
+      font-size: 0.6rem;
+      padding: 0.15rem 0.5rem;
+      letter-spacing: 0.08em;
+      border-radius: 1px;
+      vertical-align: middle;
+      margin-left: 0.5rem;
+    }
+
+    /* Review card */
+    .review-card {
+      background: #fff;
+      border: 1px solid rgba(139, 115, 85, 0.12);
+      padding: 2rem;
+      position: relative;
+    }
+    .review-card::before {
+      content: '\201C';
+      font-size: 4rem;
+      color: var(--color-brown);
+      opacity: 0.18;
+      position: absolute;
+      top: 0.5rem;
+      left: 1.2rem;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+
+    /* Stylist card */
+    .stylist-card {
+      background: #fff;
+      border: 1px solid rgba(139, 115, 85, 0.12);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+    .stylist-card:hover { box-shadow: 0 8px 32px rgba(139, 115, 85, 0.12); }
+
+    .map-placeholder {
+      background: #e8e0d5;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-brown);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      border: 1px solid rgba(139, 115, 85, 0.15);
+    }
+
+    .hours-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .hours-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid rgba(139, 115, 85, 0.1);
+      color: var(--color-text);
+    }
+    .hours-table td:first-child {
+      color: var(--color-brown);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      width: 5rem;
+    }
+
+    .reason-img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--color-beige); }
+    ::-webkit-scrollbar-thumb { background: var(--color-brown); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex flex-col leading-none">
+        <span class="text-[10px] tracking-[0.3em] text-bloom-brown uppercase">Hair Salon</span>
+        <span class="text-xl tracking-[0.2em] font-light text-bloom-text">FLOWER</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-xs tracking-widest text-bloom-textLight">
+        <a href="#concerns" class="hover:text-bloom-brown transition-colors">お悩み</a>
+        <a href="#reasons" class="hover:text-bloom-brown transition-colors">選ばれる理由</a>
+        <a href="#menu" class="hover:text-bloom-brown transition-colors">メニュー</a>
+        <a href="#reviews" class="hover:text-bloom-brown transition-colors">口コミ</a>
+        <a href="#access" class="hover:text-bloom-brown transition-colors">アクセス</a>
+        <a href="#booking" class="hover:text-bloom-brown transition-colors">予約</a>
+      </div>
+      <a href="tel:03-0000-0000" class="btn-phone text-sm py-2.5 px-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.01l-2.21 2.21z"/></svg>
+        ご予約はこちら
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="relative flex items-center justify-center text-center px-6">
+    <div class="relative z-10 text-white max-w-2xl">
+      <p class="text-xs tracking-[0.4em] uppercase mb-6 opacity-80">Private Hair Salon in Shibuya</p>
+      <h1 class="font-light leading-relaxed mb-6" style="font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: 0.12em;">
+        髪が変われば、<br>毎日が変わる。
+      </h1>
+      <p class="text-sm md:text-base leading-loose opacity-85 mb-10 font-light tracking-wider">
+        渋谷駅徒歩3分・完全予約制
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:03-0000-0000" class="btn-phone justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.01l-2.21 2.21z"/></svg>
+          03-0000-0000
+        </a>
+        <a href="#concerns" class="inline-flex items-center justify-center gap-2 border border-white/60 text-white px-8 py-3.5 text-sm tracking-widest hover:bg-white/10 transition-colors">
+          サロンについて
+        </a>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60">
+      <span class="text-white text-[9px] tracking-[0.3em] uppercase">Scroll</span>
+      <div class="w-px h-12 bg-white/60 animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- CONCERNS -->
+  <section id="concerns" class="py-24 px-6 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Your Concerns</p>
+        <h2 class="section-title">こんなお悩み、<br>ありませんか？</h2>
+        <div class="divider mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="concern-card fade-in fade-in-delay-1">
+          <div class="mb-5 flex justify-center">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" stroke="#8b7355" stroke-width="1.5"/>
+              <path d="M24 12c-4 0-8 3-8 8 0 3 1.5 5.5 4 7l1 5h6l1-5c2.5-1.5 4-4 4-7 0-5-4-8-8-8z" stroke="#8b7355" stroke-width="1.5" fill="none"/>
+              <path d="M20 36h8" stroke="#8b7355" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="text-base tracking-wide mb-3" style="color: var(--color-text);">髪のパサつき・うねり</h3>
+          <p class="text-sm leading-loose" style="color: var(--color-text-light);">加齢とともに変化する髪質。以前のようなまとまりが出ないとお悩みの方も多くいらっしゃいます。</p>
+        </div>
+
+        <div class="concern-card fade-in fade-in-delay-2">
+          <div class="mb-5 flex justify-center">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" stroke="#8b7355" stroke-width="1.5"/>
+              <path d="M16 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#8b7355" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M12 28c0-2.2 1.8-4 4-4h16c2.2 0 4 1.8 4 4v4H12v-4z" stroke="#8b7355" stroke-width="1.5" fill="none"/>
+              <circle cx="24" cy="19" r="2" fill="#8b7355"/>
+            </svg>
+          </div>
+          <h3 class="text-base tracking-wide mb-3" style="color: var(--color-text);">カラーのムラ・退色</h3>
+          <p class="text-sm leading-loose" style="color: var(--color-text-light);">せっかく染めても数週間で色が抜けてしまう。理想の色が再現されないとお感じではありませんか。</p>
+        </div>
+
+        <div class="concern-card fade-in fade-in-delay-3">
+          <div class="mb-5 flex justify-center">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" stroke="#8b7355" stroke-width="1.5"/>
+              <rect x="14" y="18" width="20" height="14" rx="2" stroke="#8b7355" stroke-width="1.5" fill="none"/>
+              <path d="M19 18v-3a5 5 0 0110 0v3" stroke="#8b7355" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="24" cy="25" r="2" fill="#8b7355"/>
+            </svg>
+          </div>
+          <h3 class="text-base tracking-wide mb-3" style="color: var(--color-text);">大人数サロンへの疲れ</h3>
+          <p class="text-sm leading-loose" style="color: var(--color-text-light);">騒がしい環境や担当者が毎回変わること、急かされる感覚にストレスを感じていませんか。</p>
+        </div>
+
+      </div>
+      <p class="text-center mt-12 text-sm tracking-wide fade-in" style="color: var(--color-brown);">
+        FLOWERは、そのすべてのお悩みにお応えするために生まれたサロンです。
+      </p>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section id="reasons" class="py-24 px-6" style="background: var(--color-beige-light);">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-20 fade-in">
+        <p class="section-label mb-3">Why FLOWER</p>
+        <h2 class="section-title">FLOWERが選ばれる<br>3つの理由</h2>
+        <div class="divider mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+        <div class="fade-in">
+          <img src="https://placehold.co/600x450/e8e0d5/8b7355?text=Private+Space" alt="完全個室のプライベート空間" class="reason-img" />
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <p class="section-label mb-3">Reason 01</p>
+          <h3 class="text-xl md:text-2xl font-light tracking-wide mb-5" style="color: var(--color-text); line-height: 1.7;">完全個室の<br>プライベート空間</h3>
+          <div class="w-8 h-px mb-6" style="background: var(--color-brown);"></div>
+          <p class="text-sm leading-loose" style="color: var(--color-text-light);">完全予約制・完全個室のサロンです。他のお客様と顔を合わせることなく、静かでゆったりとした空間でお過ごしいただけます。仕事や家庭から離れ、自分だけの贅沢な時間をお楽しみください。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+        <div class="fade-in md:order-2">
+          <img src="https://placehold.co/600x450/e0d8cc/8b7355?text=Dedicated+Stylist" alt="担当者固定制" class="reason-img" />
+        </div>
+        <div class="fade-in fade-in-delay-1 md:order-1">
+          <p class="section-label mb-3">Reason 02</p>
+          <h3 class="text-xl md:text-2xl font-light tracking-wide mb-5" style="color: var(--color-text); line-height: 1.7;">担当者固定制で<br>髪の履歴を共有</h3>
+          <div class="w-8 h-px mb-6" style="background: var(--color-brown);"></div>
+          <p class="text-sm leading-loose" style="color: var(--color-text-light);">毎回同じスタイリストが担当。髪の状態の変化、過去のカラー履歴、お好みのスタイルを深く理解した上で施術します。「また一から説明しなければ」という煩わしさは不要です。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="fade-in">
+          <img src="https://placehold.co/600x450/ede6dc/8b7355?text=Hair+Treatment" alt="髪質改善トリートメント" class="reason-img" />
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <p class="section-label mb-3">Reason 03</p>
+          <h3 class="text-xl md:text-2xl font-light tracking-wide mb-5" style="color: var(--color-text); line-height: 1.7;">大人の髪に特化した<br>髪質改善技術</h3>
+          <div class="w-8 h-px mb-6" style="background: var(--color-brown);"></div>
+          <p class="text-sm leading-loose" style="color: var(--color-text-light);">年齢とともに変化するうねり・パサつき・白髪を熟知した技術で対応。サロン独自の髪質改善トリートメントで、内側から輝くようなツヤ髪へと導きます。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-24 px-6 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Menu &amp; Price</p>
+        <h2 class="section-title">メニュー・料金</h2>
+        <div class="divider mt-6"></div>
+        <p class="text-xs mt-5 tracking-wide" style="color: var(--color-text-light);">すべて税込価格 / 完全予約制</p>
+      </div>
+
+      <!-- 3-column card grid — middle card elevated -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+
+        <!-- Card 1: Cut -->
+        <div class="fade-in fade-in-delay-1" style="border:1px solid rgba(139,115,85,0.18); background:#fff;">
+          <div class="px-7 pt-8 pb-6">
+            <p class="text-[10px] tracking-[0.3em] uppercase mb-3" style="color:var(--color-brown);">Cut</p>
+            <h3 class="text-lg font-light tracking-wide mb-1" style="color:var(--color-text);">カット</h3>
+            <p class="text-xs leading-loose mb-6" style="color:var(--color-text-light);">丁寧なカウンセリングで<br>理想のスタイルを実現します。</p>
+            <div class="space-y-4 mb-6">
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.1);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">カット</span>
+                <div class="text-right">
+                  <span class="text-lg font-light" style="color:var(--color-text);">¥8,800</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 60分</span>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.1);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">カット + シャンプー・ブロー</span>
+                <div class="text-right">
+                  <span class="text-lg font-light" style="color:var(--color-text);">¥11,000</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 75分</span>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.1);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">カット + カラー</span>
+                <div class="text-right">
+                  <span class="text-lg font-light" style="color:var(--color-text);">¥18,700</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 120分</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: おすすめ — larger, elevated -->
+        <div class="fade-in relative md:-mt-8" style="border:2px solid var(--color-brown); background:#fff; box-shadow: 0 16px 48px rgba(139,115,85,0.18);">
+          <!-- おすすめバッジ -->
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+            <span class="inline-block text-[11px] tracking-[0.2em] px-5 py-1.5 font-medium" style="background:var(--color-brown);color:#fff;letter-spacing:0.15em;">おすすめ</span>
+          </div>
+          <div class="px-7 pt-10 pb-8">
+            <p class="text-[10px] tracking-[0.3em] uppercase mb-3" style="color:var(--color-brown);">Treatment</p>
+            <h3 class="text-xl font-light tracking-wide mb-1" style="color:var(--color-text);">髪質改善</h3>
+            <p class="text-xs leading-loose mb-6" style="color:var(--color-text-light);">FLOWERが誇る看板メニュー。<br>うねり・パサつきを根本から改善します。</p>
+            <div class="space-y-4 mb-8">
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.12);">
+                <div>
+                  <span class="text-xs tracking-wide" style="color:var(--color-text);">髪質改善トリートメント</span>
+                  <span class="badge-popular ml-2">人気 No.1</span>
+                </div>
+                <div class="text-right shrink-0 ml-3">
+                  <span class="text-xl font-light" style="color:var(--color-brown);">¥16,500</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 90分</span>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.12);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">カット + 髪質改善</span>
+                <div class="text-right shrink-0 ml-3">
+                  <span class="text-xl font-light" style="color:var(--color-brown);">¥24,200</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 150分</span>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.12);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">ヘッドスパ</span>
+                <div class="text-right shrink-0 ml-3">
+                  <span class="text-xl font-light" style="color:var(--color-brown);">¥7,700</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 45分</span>
+                </div>
+              </div>
+            </div>
+            <a href="tel:03-0000-0000" class="btn-phone w-full justify-center text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.01l-2.21 2.21z"/></svg>
+              このメニューを予約
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Color -->
+        <div class="fade-in fade-in-delay-2" style="border:1px solid rgba(139,115,85,0.18); background:#fff;">
+          <div class="px-7 pt-8 pb-6">
+            <p class="text-[10px] tracking-[0.3em] uppercase mb-3" style="color:var(--color-brown);">Color</p>
+            <h3 class="text-lg font-light tracking-wide mb-1" style="color:var(--color-text);">カラー</h3>
+            <p class="text-xs leading-loose mb-6" style="color:var(--color-text-light);">白髪もデザインカラーも<br>上品な仕上がりにこだわります。</p>
+            <div class="space-y-4 mb-6">
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.1);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">グレイカラー（白髪染め）</span>
+                <div class="text-right shrink-0 ml-2">
+                  <span class="text-lg font-light" style="color:var(--color-text);">¥13,200</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 90分</span>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.1);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">ハイライト</span>
+                <div class="text-right shrink-0 ml-2">
+                  <span class="text-lg font-light" style="color:var(--color-text);">¥22,000〜</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 150分〜</span>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between py-3 border-b" style="border-color:rgba(139,115,85,0.1);">
+                <span class="text-xs tracking-wide" style="color:var(--color-text);">バレイヤージュ</span>
+                <div class="text-right shrink-0 ml-2">
+                  <span class="text-lg font-light" style="color:var(--color-text);">¥22,000〜</span>
+                  <span class="text-xs ml-1" style="color:var(--color-text-light);">/ 150分〜</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-xs text-center mt-10 leading-loose fade-in" style="color: var(--color-text-light);">
+        ※ 料金はすべて税込です。髪の長さ・量により変動する場合がございます。<br>
+        ※ 詳細はカウンセリング時にご確認ください。
+      </p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="py-24 px-6" style="background: var(--color-beige);">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Customer Reviews</p>
+        <h2 class="section-title">お客様の声</h2>
+        <div class="divider mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="review-card fade-in fade-in-delay-1">
+          <div class="mb-4 text-sm" style="color: var(--color-brown);">★★★★★</div>
+          <p class="text-sm leading-loose mb-5" style="color: var(--color-text);">髪質改善トリートメントを初めて受けました。今まで悩んでいたうねりがほぼなくなり、毎朝のスタイリングが本当に楽になりました。担当の方が丁寧にカウンセリングしてくださり、安心してお任せできました。</p>
+          <div class="border-t pt-4" style="border-color: rgba(139,115,85,0.15);">
+            <p class="text-xs tracking-wide" style="color: var(--color-brown);">K.M. 様（42歳）</p>
+            <p class="text-xs mt-0.5" style="color: var(--color-text-light);">髪質改善トリートメント</p>
+          </div>
+        </div>
+
+        <div class="review-card fade-in fade-in-delay-2">
+          <div class="mb-4 text-sm" style="color: var(--color-brown);">★★★★★</div>
+          <p class="text-sm leading-loose mb-5" style="color: var(--color-text);">他のサロンでは毎回担当が変わって一から説明するのが苦痛でしたが、FLOWERは同じ方が担当してくれるので話が早い。個室なので気兼ねなくリラックスできます。完全に私の"かかりつけサロン"です。</p>
+          <div class="border-t pt-4" style="border-color: rgba(139,115,85,0.15);">
+            <p class="text-xs tracking-wide" style="color: var(--color-brown);">A.T. 様（38歳）</p>
+            <p class="text-xs mt-0.5" style="color: var(--color-text-light);">カット + カラー</p>
+          </div>
+        </div>
+
+        <div class="review-card fade-in fade-in-delay-3">
+          <div class="mb-4 text-sm" style="color: var(--color-brown);">★★★★★</div>
+          <p class="text-sm leading-loose mb-5" style="color: var(--color-text);">白髪が気になりはじめたころから通っています。グレイカラーの技術が素晴らしく、白髪が目立たないのに自然な仕上がり。施術後に「いい雰囲気になったね」と家族に言われるほど変わりました。</p>
+          <div class="border-t pt-4" style="border-color: rgba(139,115,85,0.15);">
+            <p class="text-xs tracking-wide" style="color: var(--color-brown);">Y.N. 様（51歳）</p>
+            <p class="text-xs mt-0.5" style="color: var(--color-text-light);">グレイカラー（白髪染め）</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="beforeafter" class="py-24 px-6 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Before &amp; After</p>
+        <h2 class="section-title">施術ビフォーアフター</h2>
+        <div class="divider mt-6"></div>
+        <p class="text-xs mt-5 tracking-wide" style="color: var(--color-text-light);">お客様の許可をいただいた実際の施術例です</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Card 1 -->
+        <div class="fade-in fade-in-delay-1" style="border: 1px solid rgba(139,115,85,0.12);">
+          <div class="grid grid-cols-2">
+            <div class="relative">
+              <img src="https://placehold.co/200x240/d4c5b0/8b7355?text=Before" alt="Before" class="w-full" style="aspect-ratio:5/6;object-fit:cover;display:block;" />
+              <span class="absolute top-2 left-2 text-[10px] tracking-widest px-2 py-0.5" style="background:rgba(61,43,31,0.65);color:#fff;">BEFORE</span>
+            </div>
+            <div class="relative">
+              <img src="https://placehold.co/200x240/e8ddd0/8b7355?text=After" alt="After" class="w-full" style="aspect-ratio:5/6;object-fit:cover;display:block;" />
+              <span class="absolute top-2 left-2 text-[10px] tracking-widest px-2 py-0.5" style="background:rgba(139,115,85,0.85);color:#fff;">AFTER</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs tracking-[0.2em] mb-2" style="color: var(--color-brown);">TREATMENT</p>
+            <h3 class="text-sm tracking-wide mb-2" style="color: var(--color-text);">髪質改善トリートメント</h3>
+            <p class="text-xs leading-loose mb-4" style="color: var(--color-text-light);">長年のうねり・パサつきを改善。1回の施術でまとまりやすいツヤ髪へ。縮毛矯正なしで自然なストレートを実現。</p>
+            <div class="flex items-center justify-between border-t pt-3" style="border-color:rgba(139,115,85,0.1);">
+              <span class="text-xs" style="color:var(--color-text-light);">施術回数</span>
+              <span class="text-xs font-medium tracking-wide" style="color:var(--color-text);">1回 / 90分</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="fade-in fade-in-delay-2" style="border: 1px solid rgba(139,115,85,0.12);">
+          <div class="grid grid-cols-2">
+            <div class="relative">
+              <img src="https://placehold.co/200x240/c8bfb0/8b7355?text=Before" alt="Before" class="w-full" style="aspect-ratio:5/6;object-fit:cover;display:block;" />
+              <span class="absolute top-2 left-2 text-[10px] tracking-widest px-2 py-0.5" style="background:rgba(61,43,31,0.65);color:#fff;">BEFORE</span>
+            </div>
+            <div class="relative">
+              <img src="https://placehold.co/200x240/e2d8c8/8b7355?text=After" alt="After" class="w-full" style="aspect-ratio:5/6;object-fit:cover;display:block;" />
+              <span class="absolute top-2 left-2 text-[10px] tracking-widest px-2 py-0.5" style="background:rgba(139,115,85,0.85);color:#fff;">AFTER</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs tracking-[0.2em] mb-2" style="color: var(--color-brown);">COLOR</p>
+            <h3 class="text-sm tracking-wide mb-2" style="color: var(--color-text);">グレイカラー（白髪染め）</h3>
+            <p class="text-xs leading-loose mb-4" style="color: var(--color-text-light);">白髪をカバーしながら、透明感のある上品なブラウンに。根元から毛先まで均一なカラーで、若々しい印象に。</p>
+            <div class="flex items-center justify-between border-t pt-3" style="border-color:rgba(139,115,85,0.1);">
+              <span class="text-xs" style="color:var(--color-text-light);">施術回数</span>
+              <span class="text-xs font-medium tracking-wide" style="color:var(--color-text);">1回 / 90分</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="fade-in fade-in-delay-3" style="border: 1px solid rgba(139,115,85,0.12);">
+          <div class="grid grid-cols-2">
+            <div class="relative">
+              <img src="https://placehold.co/200x240/ccc0ad/8b7355?text=Before" alt="Before" class="w-full" style="aspect-ratio:5/6;object-fit:cover;display:block;" />
+              <span class="absolute top-2 left-2 text-[10px] tracking-widest px-2 py-0.5" style="background:rgba(61,43,31,0.65);color:#fff;">BEFORE</span>
+            </div>
+            <div class="relative">
+              <img src="https://placehold.co/200x240/ede5d8/8b7355?text=After" alt="After" class="w-full" style="aspect-ratio:5/6;object-fit:cover;display:block;" />
+              <span class="absolute top-2 left-2 text-[10px] tracking-widest px-2 py-0.5" style="background:rgba(139,115,85,0.85);color:#fff;">AFTER</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs tracking-[0.2em] mb-2" style="color: var(--color-brown);">HIGHLIGHT</p>
+            <h3 class="text-sm tracking-wide mb-2" style="color: var(--color-text);">バレイヤージュ＋カット</h3>
+            <p class="text-xs leading-loose mb-4" style="color: var(--color-text-light);">自然なグラデーションで立体感を演出。伸びても気になりにくい大人のハイライトで、おしゃれ感をキープ。</p>
+            <div class="flex items-center justify-between border-t pt-3" style="border-color:rgba(139,115,85,0.1);">
+              <span class="text-xs" style="color:var(--color-text-light);">施術回数</span>
+              <span class="text-xs font-medium tracking-wide" style="color:var(--color-text);">1回 / 150分</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLISTS -->
+  <section id="stylists" class="py-24 px-6 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Our Stylists</p>
+        <h2 class="section-title">スタイリスト紹介</h2>
+        <div class="divider mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+
+        <div class="stylist-card fade-in fade-in-delay-1">
+          <img src="https://placehold.co/400x320/e8e0d5/8b7355?text=Stylist+Aiko" alt="スタイリスト 愛子" class="w-full" style="aspect-ratio:5/4;object-fit:cover;" />
+          <div class="p-6">
+            <p class="text-xs tracking-[0.2em] mb-1" style="color: var(--color-brown);">DIRECTOR</p>
+            <h3 class="text-lg tracking-widest mb-3" style="color: var(--color-text);">田中 愛子</h3>
+            <p class="text-xs leading-loose" style="color: var(--color-text-light);">ヘアサロン歴18年。30〜50代女性の髪質改善を専門に、日々技術を磨いています。「髪が変わると表情が変わる」を信念に、お客様一人ひとりの美しさを引き出します。</p>
+            <div class="mt-4 pt-4 border-t text-xs" style="border-color:rgba(139,115,85,0.1);color:var(--color-text-light);">得意メニュー：髪質改善 / グレイカラー / カット</div>
+          </div>
+        </div>
+
+        <div class="stylist-card fade-in fade-in-delay-2">
+          <img src="https://placehold.co/400x320/ede6dc/8b7355?text=Stylist+Yuki" alt="スタイリスト 雪" class="w-full" style="aspect-ratio:5/4;object-fit:cover;" />
+          <div class="p-6">
+            <p class="text-xs tracking-[0.2em] mb-1" style="color: var(--color-brown);">STYLIST</p>
+            <h3 class="text-lg tracking-widest mb-3" style="color: var(--color-text);">佐藤 雪</h3>
+            <p class="text-xs leading-loose" style="color: var(--color-text-light);">パリ・ロンドンでの研修経験を持つカラーリスト。バレイヤージュやハイライトを中心に、自然で洗練されたカラー表現を追求。「すっぴんでも美しい髪色」が得意です。</p>
+            <div class="mt-4 pt-4 border-t text-xs" style="border-color:rgba(139,115,85,0.1);color:var(--color-text-light);">得意メニュー：バレイヤージュ / ハイライト / カラー</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESS -->
+  <section id="access" class="py-24 px-6" style="background: var(--color-beige-light);">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <p class="section-label mb-3">Access &amp; Hours</p>
+        <h2 class="section-title">アクセス・営業時間</h2>
+        <div class="divider mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+        <div class="fade-in">
+          <div class="map-placeholder">
+            <span class="tracking-widest">MAP</span>
+          </div>
+          <p class="text-xs mt-4 leading-loose" style="color: var(--color-text-light);">
+            〒150-0001 東京都渋谷区神宮前X-XX-XX FLOWERビル 3F<br>
+            JR・東急・東京メトロ 渋谷駅 徒歩8分
+          </p>
+        </div>
+
+        <div class="fade-in fade-in-delay-1">
+          <h3 class="text-xs tracking-[0.25em] uppercase mb-5 pb-2 border-b" style="color: var(--color-brown); border-color: rgba(139,115,85,0.2);">営業時間</h3>
+          <table class="hours-table mb-8">
+            <tbody>
+              <tr><td>月・水・木</td><td>10:00 〜 19:00</td></tr>
+              <tr><td>金・土</td><td>11:00 〜 20:00</td></tr>
+              <tr><td>日・祝</td><td>10:00 〜 18:00</td></tr>
+              <tr><td>定休日</td><td>毎週火曜日</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="text-xs tracking-[0.25em] uppercase mb-5 pb-2 border-b" style="color: var(--color-brown); border-color: rgba(139,115,85,0.2);">ご予約・お問い合わせ</h3>
+          <div class="flex flex-col gap-3">
+            <a href="tel:03-0000-0000" class="btn-phone justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.01l-2.21 2.21z"/></svg>
+              03-0000-0000
+            </a>
+            <a href="https://lin.ee/XXXXXXX" class="btn-line justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.09 2 11.11c0 3.57 2.12 6.71 5.32 8.52-.23.86-.85 3.12-.97 3.6-.15.58.21.57.45.41.19-.12 2.97-2.01 4.17-2.83.32.05.66.08 1.03.08 5.52 0 10-4.09 10-9.11C22 6.09 17.52 2 12 2z"/></svg>
+              LINEで予約・相談
+            </a>
+          </div>
+          <p class="text-xs mt-5 leading-loose" style="color: var(--color-text-light);">
+            ご予約は前日17:00まで受け付けております。<br>
+            当日のご予約はお電話にてご連絡ください。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" class="py-24 px-6" style="background: var(--color-beige-light);">
+    <div class="max-w-4xl mx-auto">
+
+      <div class="text-center mb-12 fade-in">
+        <p class="section-label mb-3">Online Booking</p>
+        <h2 class="section-title">ご予約はこちら</h2>
+        <div class="divider mt-6"></div>
+        <p class="mt-6 text-sm tracking-wide" style="color: var(--color-text-light);">
+          24時間いつでもオンライン予約できます
+        </p>
+      </div>
+
+      <!-- Calendly inline widget -->
+      <div class="fade-in" style="background:#fff; border:1px solid rgba(139,115,85,0.15); overflow:hidden;">
+        <div class="calendly-inline-widget" data-url="https://calendly.com/h8130-t" style="min-width:320px;height:700px;"></div>
+        <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+      </div>
+
+      <!-- 代替CTA（Calendlyが表示されない環境・スマホ補足） -->
+      <div class="fade-in mt-10 pt-10 border-t" style="border-color:rgba(139,115,85,0.15);">
+        <p class="text-center text-xs mb-6 tracking-wide" style="color:var(--color-text-light);">
+          オンライン予約が表示されない場合は、お電話またはLINEからもご予約いただけます。
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="tel:03-0000-0000" class="btn-phone justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.01l-2.21 2.21z"/></svg>
+            お電話でのご予約
+          </a>
+          <a href="https://lin.ee/XXXXXXX" class="btn-line justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.09 2 11.11c0 3.57 2.12 6.71 5.32 8.52-.23.86-.85 3.12-.97 3.6-.15.58.21.57.45.41.19-.12 2.97-2.01 4.17-2.83.32.05.66.08 1.03.08 5.52 0 10-4.09 10-9.11C22 6.09 17.52 2 12 2z"/></svg>
+            LINEで予約・相談
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="py-24 px-6 text-center" style="background: var(--color-text);">
+    <div class="max-w-xl mx-auto fade-in">
+      <p class="section-label mb-4" style="color: rgba(245,240,235,0.45);">First Step</p>
+      <h2 class="font-light tracking-wide mb-4 text-white" style="font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: 0.1em;">
+        まずは、ご相談ください。
+      </h2>
+      <p class="text-sm leading-loose mb-10" style="color: rgba(245,240,235,0.65);">
+        初回カウンセリングは無料です。<br>
+        お気軽にお電話またはLINEにてお問い合わせください。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:03-0000-0000" class="btn-phone justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.01l-2.21 2.21z"/></svg>
+          03-0000-0000
+        </a>
+        <a href="https://lin.ee/XXXXXXX" class="btn-line justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.09 2 11.11c0 3.57 2.12 6.71 5.32 8.52-.23.86-.85 3.12-.97 3.6-.15.58.21.57.45.41.19-.12 2.97-2.01 4.17-2.83.32.05.66.08 1.03.08 5.52 0 10-4.09 10-9.11C22 6.09 17.52 2 12 2z"/></svg>
+          LINEで相談する
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 px-6 text-center" style="background: #2a1f16;">
+    <a href="#hero" class="inline-flex flex-col items-center mb-6">
+      <span class="text-[9px] tracking-[0.35em] uppercase" style="color: rgba(245,240,235,0.3);">Hair Salon</span>
+      <span class="text-base tracking-[0.25em] font-light" style="color: rgba(245,240,235,0.65);">FLOWER</span>
+    </a>
+    <div class="flex justify-center gap-6 mb-6 text-xs tracking-widest">
+      <a href="#concerns" class="hover:opacity-70 transition-opacity" style="color: rgba(245,240,235,0.35);">お悩み</a>
+      <a href="#reasons" class="hover:opacity-70 transition-opacity" style="color: rgba(245,240,235,0.35);">理由</a>
+      <a href="#menu" class="hover:opacity-70 transition-opacity" style="color: rgba(245,240,235,0.35);">メニュー</a>
+      <a href="#reviews" class="hover:opacity-70 transition-opacity" style="color: rgba(245,240,235,0.35);">口コミ</a>
+      <a href="#access" class="hover:opacity-70 transition-opacity" style="color: rgba(245,240,235,0.35);">アクセス</a>
+    </div>
+    <p class="text-xs" style="color: rgba(245,240,235,0.2); letter-spacing: 0.05em;">&copy; 2026 Hair Salon FLOWER. All rights reserved.</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links (offset for sticky nav)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const navHeight = document.querySelector('nav').offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
